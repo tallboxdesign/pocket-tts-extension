@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pocket TTS Reader Options</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="options">
+    <header>
+      <h1>Pocket TTS Reader</h1>
+      <p>Configure the local TTS server and reading behavior.</p>
+    </header>
+
+    <main>
+      <label>
+        <span>Server URL</span>
+        <input id="server-url" type="text" placeholder="http://localhost:8000" />
+        <small>Base URL for the Pocket TTS server (no /tts needed).</small>
+      </label>
+
+      <label>
+        <span>Voice URL (optional)</span>
+        <input id="voice-url" type="text" placeholder="hf://kyutai/tts-voices/alba-mackenna/casual.wav" />
+        <small>Leave empty to use the server default voice.</small>
+      </label>
+
+      <label>
+        <span>Read mode</span>
+        <select id="read-mode">
+          <option value="auto">Auto (selection then page)</option>
+          <option value="selection">Selection only</option>
+          <option value="page">Page only</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Max characters</span>
+        <input id="max-chars" type="number" min="0" step="100" />
+        <small>Set 0 for no limit.</small>
+      </label>
+
+      <div class="button-row">
+        <button id="save" class="primary">Save</button>
+        <button id="reset" class="ghost">Reset defaults</button>
+      </div>
+
+      <p id="status" class="status"></p>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pocket TTS Reader</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="popup">
+    <header>
+      <h1>Pocket TTS Reader</h1>
+      <p>Reads selection or full page via your local TTS server.</p>
+    </header>
+
+    <section class="controls">
+      <button id="read-selection" class="primary">Read Selection</button>
+      <button id="read-page">Read Page</button>
+      <button id="stop-reading" class="ghost">Stop</button>
+    </section>
+
+    <section class="row">
+      <label for="mode">Read mode</label>
+      <select id="mode">
+        <option value="auto">Auto (selection then page)</option>
+        <option value="selection">Selection only</option>
+        <option value="page">Page only</option>
+      </select>
+    </section>
+
+    <p id="status" class="status"></p>
+
+    <footer>
+      <button id="open-options" class="link">Options</button>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

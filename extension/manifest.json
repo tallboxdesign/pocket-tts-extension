@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Pocket TTS Reader",
+  "version": "0.1.0",
+  "description": "Read selected text or full pages using a local Pocket TTS server.",
+  "action": {
+    "default_title": "Pocket TTS Reader",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage", "tabs", "activeTab"],
+  "host_permissions": [
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "http://[::1]/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "read-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Read selected text"
+    },
+    "read-page": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "Read the current page"
+    },
+    "stop-reading": {
+      "suggested_key": {
+        "default": "Alt+Shift+X"
+      },
+      "description": "Stop audio playback"
+    }
+  }
+}
