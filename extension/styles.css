@@ -73,6 +73,18 @@ label {
   font-size: 13px;
 }
 
+label.toggle {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+label.toggle input[type="checkbox"] {
+  width: 36px;
+  height: 20px;
+}
+
 input,
 select {
   padding: 8px 10px;

@@ -7,6 +7,7 @@ const DEFAULT_SETTINGS = {
   voiceUrl: "",
   readMode: "auto",
   maxChars: 20000,
+  showWidget: true,
 };
 
 function storageGet(keys) {
@@ -179,6 +180,15 @@ async function init() {
     modeSelect.addEventListener("change", async (event) => {
       await storageSet({ readMode: event.target.value });
       setStatus("Saved read mode.");
+    });
+  }
+
+  const showWidgetToggle = document.getElementById("show-widget");
+  if (showWidgetToggle) {
+    showWidgetToggle.checked = settings.showWidget !== false;
+    showWidgetToggle.addEventListener("change", async (event) => {
+      await storageSet({ showWidget: event.target.checked });
+      setStatus(event.target.checked ? "Widget enabled." : "Widget hidden.");
     });
   }
 

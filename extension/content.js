@@ -8,6 +8,7 @@ const DEFAULT_SETTINGS = {
   readMode: "auto",
   maxChars: 20000,
   playbackRate: 1,
+  showWidget: true,
   widgetPosition: null,
 };
 
@@ -299,6 +300,10 @@ async function saveWidgetPosition(x, y) {
 }
 
 async function initWidget() {
+  const settings = await getSettings();
+  if (!settings.showWidget) {
+    return;
+  }
   if (!document.body || document.getElementById(WIDGET_ID)) {
     return;
   }
@@ -324,7 +329,6 @@ async function initWidget() {
   `;
   document.body.appendChild(widget);
 
-  const settings = await getSettings();
   currentPlaybackRate = Number(settings.playbackRate) || 1;
   positionWidget(widget, settings.widgetPosition);
 
@@ -398,10 +402,34 @@ async function initWidget() {
   });
 }
 
+function removeWidget() {
+  const widget = document.getElementById(WIDGET_ID);
+  if (widget) {
+    widget.remove();
+  }
+}
+
+function handleWidgetVisibility(showWidget) {
+  if (showWidget) {
+    initWidget();
+  } else {
+    removeWidget();
+  }
+}
+
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initWidget);
 } else {
   initWidget();
+}
+
+if (api.storage && api.storage.onChanged) {
+  api.storage.onChanged.addListener((changes, area) => {
+    if (area !== "sync" || !changes.showWidget) {
+      return;
+    }
+    handleWidgetVisibility(Boolean(changes.showWidget.newValue));
+  });
 }
 
 api.runtime.onMessage.addListener((message) => {
