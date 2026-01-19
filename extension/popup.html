@@ -10,6 +10,7 @@
     <header>
       <h1>Pocket TTS Reader</h1>
       <p>Reads selection or full page via your local TTS server.</p>
+      <p id="server-status" class="status inline"></p>
     </header>
 
     <section class="controls">
@@ -27,10 +28,58 @@
       </select>
     </section>
 
+    <section class="row">
+      <h2>Quick Settings</h2>
+      <label>
+        <span>Server URL</span>
+        <input id="server-url" type="text" placeholder="http://localhost:8000" />
+      </label>
+
+      <label>
+        <span>Voice mode</span>
+        <select id="voice-mode">
+          <option value="preset">Preset voice</option>
+          <option value="url">Voice URL</option>
+          <option value="wav">Voice WAV upload</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Preset voice</span>
+        <select id="voice-preset">
+          <option value="alba">alba</option>
+          <option value="marius">marius</option>
+          <option value="javert">javert</option>
+          <option value="jean">jean</option>
+          <option value="fantine">fantine</option>
+          <option value="cosette">cosette</option>
+          <option value="eponine">eponine</option>
+          <option value="azelma">azelma</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Voice URL</span>
+        <input id="voice-url" type="text" placeholder="hf://kyutai/tts-voices/alba-mackenna/casual.wav" />
+      </label>
+
+      <label>
+        <span>Voice WAV upload</span>
+        <input id="voice-wav" type="file" accept=".wav,audio/wav" />
+      </label>
+
+      <label>
+        <span>Max characters</span>
+        <input id="max-chars" type="number" min="0" step="100" />
+      </label>
+
+      <button id="save-settings" class="ghost">Save Settings</button>
+    </section>
+
     <p id="status" class="status"></p>
 
     <footer>
-      <button id="open-options" class="link">Options</button>
+      <button id="open-options" class="link">Open full options</button>
     </footer>
 
     <script src="popup.js"></script>

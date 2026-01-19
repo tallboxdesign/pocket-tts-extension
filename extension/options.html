@@ -20,9 +20,39 @@
       </label>
 
       <label>
-        <span>Voice URL (optional)</span>
+        <span>Voice mode</span>
+        <select id="voice-mode">
+          <option value="preset">Preset voice</option>
+          <option value="url">Voice URL</option>
+          <option value="wav">Voice WAV upload</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Preset voice</span>
+        <select id="voice-preset">
+          <option value="alba">alba</option>
+          <option value="marius">marius</option>
+          <option value="javert">javert</option>
+          <option value="jean">jean</option>
+          <option value="fantine">fantine</option>
+          <option value="cosette">cosette</option>
+          <option value="eponine">eponine</option>
+          <option value="azelma">azelma</option>
+        </select>
+        <small>Uses the built-in preset voices from Pocket TTS.</small>
+      </label>
+
+      <label>
+        <span>Voice URL</span>
         <input id="voice-url" type="text" placeholder="hf://kyutai/tts-voices/alba-mackenna/casual.wav" />
-        <small>Leave empty to use the server default voice.</small>
+        <small>Used only when Voice mode is set to URL.</small>
+      </label>
+
+      <label>
+        <span>Voice WAV upload</span>
+        <input id="voice-wav" type="file" accept=".wav,audio/wav" />
+        <small>Stored locally for voice cloning. Used only in WAV mode.</small>
       </label>
 
       <label>

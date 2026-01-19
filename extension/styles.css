@@ -58,6 +58,14 @@ p {
   border-bottom: 1px solid var(--border);
 }
 
+.row h2 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 label {
   display: flex;
   flex-direction: column;
@@ -115,6 +123,11 @@ button:hover {
 
 .status.error {
   color: #b91c1c;
+}
+
+.status.inline {
+  padding: 0;
+  margin-top: 6px;
 }
 
 footer {

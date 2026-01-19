@@ -12,6 +12,8 @@ A cross-browser WebExtension that reads selected text or full pages using a loca
   pocket-tts serve
   ```
   The server should be available at `http://localhost:8000`.
+  You can also run `scripts/start-server.sh` (or double-click `scripts/start-server.command` on macOS).
+  When idle, the server is mostly inactive; stop it any time with `Ctrl+C` in the terminal.
 
 ## Load the extension
 
@@ -39,11 +41,13 @@ Then load it:
 ## Usage
 
 - Use the toolbar popup buttons: **Read Selection**, **Read Page**, **Stop**.
+- Right-click on a selection or page and choose **Pocket TTS: Read selection/page**.
+- A floating widget appears on pages with **Play** and **Stop**.
 - Default shortcuts:
   - `Alt+Shift+S` reads the selection.
   - `Alt+Shift+P` reads the page.
   - `Alt+Shift+X` stops playback.
-- Configure server URL, voice URL, read mode, and max length in **Options**.
+- Configure server URL, voice options, read mode, and max length in the popup or **Options**.
 
 ## Notes
 
